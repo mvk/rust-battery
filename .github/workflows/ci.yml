@@ -152,3 +152,22 @@ jobs:
 
       - name: Build | Format
         run: cargo fmt --all -- --check
+
+
+  openbsd:
+    name: Test [OpenBSD]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and test in OpenBSD
+        uses: vmactions/openbsd-vm@v1
+        with:
+          prepare: |
+            pkg_add rust
+          run: |
+            cargo build --all-features --all-targets
+            cargo test --all-features --all-targets
